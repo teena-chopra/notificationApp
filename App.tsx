@@ -1,21 +1,33 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import { StyleSheet} from 'react-native';
+import Home from './screens/home';
+import Notification from './screens/notification';
+import Crashlytics from './screens/crashlyitcs';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+const config = {
+  screens: {
+    home: 'homescreen/:sort',
+    notification: 'notificationscreen',
+  },
+};
+
+const linking = {
+  prefixes: ['deeplink://'],
+  config,
+};
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  const Stack = createStackNavigator();
 
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <NewAppScreen templateFileName="App.tsx" />
-    </View>
+    <NavigationContainer linking={linking}>
+      <Stack.Navigator>
+         <Stack.Screen name="crashlytics" component={Crashlytics} />
+        <Stack.Screen name="notification" component={Notification} />
+        <Stack.Screen name="home" component={Home} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 
